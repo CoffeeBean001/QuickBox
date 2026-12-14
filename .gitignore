@@ -1,0 +1,23 @@
+# ---- .NET / Visual Studio ----
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pdb
+
+# ---- Build output & runtime data (generated, machine-specific) ----
+Run/
+data.json
+data/
+
+# ---- WorkBuddy workspace data ----
+.workbuddy/
+*.miora
+
+# ---- OS ----
+Thumbs.db
+desktop.ini
+.DS_Store
