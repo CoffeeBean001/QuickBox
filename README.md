@@ -60,19 +60,27 @@ QuickBox/
 │  ├─ icons/               # 图标库（500 个 PNG）
 │  ├─ MainWindow.xaml(.cs) # 主界面
 │  └─ QuickBox.csproj
-├─ Run/                    # 编译产物 + 数据目录（不入库）
+├─ Run/                    # 编译产物：exe + 图标库 icons/（不入库）
 ├─ docs/preview.png        # 界面截图
 ├─ Start.bat               # 启动（缺 exe 时自动编译一次）
 ├─ Build.bat               # 重新编译
 ├─ USAGE.txt               # 详细使用说明
 └─ LICENSE
+
+%AppData%\QuickBox\         # 用户数据（不在仓库里）
+├─ data.json               # 收纳列表与设置
+├─ data.json.bak           # 上一次保存的备份
+└─ data\icons\             # 自动提取 / 导入的图标
 ```
 
-运行时数据都在 `Run\` 下，整个文件夹可以拷到别的电脑继续用：
+程序本体和图标库在 `Run\`；**你的收纳列表存在用户目录，不在程序目录里**，所以重新下载新版、换文件夹、开机都不会丢：
 
-- `data.json` —— 收纳列表与设置
-- `icons\` —— 图标库
-- `data\icons\` —— 自动提取 / 导入的图标
+- `%AppData%\QuickBox\data.json` —— 收纳列表与设置（每次保存自动留一份 `data.json.bak`）
+- `%AppData%\QuickBox\data\icons\` —— 自动提取 / 导入的图标
+- `Run\icons\` —— 图标库（500 个预置图标，可自由增删）
+
+换电脑想带走列表：把 `%AppData%\QuickBox` 整个文件夹拷过去即可。
+旧版本把 `data.json` 放在 exe 旁边，首次启动会自动迁移到 `%AppData%\QuickBox`。
 
 ## 实现要点
 
@@ -81,6 +89,7 @@ QuickBox/
 - **无边框窗口也能拖动**：`AllowsTransparency` 的分层窗口里，Alpha=0 的像素不接收鼠标，所以窗口底色用 Alpha=1 的近透明实色；拖拽统一走 `Services/DragHelper`，遇到按钮 / 列表项 / 输入框不接管。
 - **图标即时刷新**：卡片图标属性实现 `INotifyPropertyChanged`，换图标后立刻重绘。
 - **内存**：启动用 `dotnet build` 的框架依赖产物而不是压缩单文件（压缩包运行库会解压常驻，多占 70MB）；隐藏后用 `SetProcessWorkingSetSize(-1, -1)` 把闲置页面还给系统，常驻约 10MB。
+- **数据不丢**：列表存 `%AppData%\QuickBox\data.json`（用户级，所有程序副本共用），每次保存先备份 `data.json.bak`、主文件损坏自动回退；启动时把开机自启注册表同步到当前运行的 exe，避免换了目录后开机启动到旧副本；旧版放在 exe 旁的 `data.json` 首次启动自动迁移。
 
 ## 图标来源
 

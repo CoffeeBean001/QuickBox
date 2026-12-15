@@ -22,16 +22,20 @@
 App\               源码（WPF / C#），图标库在 App\icons\
 Start.bat          启动程序（首次会自动编译）
 Build.bat          重新编译
-Run\               编译产物，也是程序的数据目录
-     QuickBox.exe
-     data.json     收纳列表与设置
-     icons\        图标库（预置 500 个，可自由增删）
-     data\icons\   自动提取 / 导入的图标
+Run\               编译产物：QuickBox.exe + 图标库 icons\（预置 500 个）
 docs\preview.png   界面截图
 README.md          项目说明
 USAGE.txt          本文件
 
-整个文件夹拷到别的电脑就能用，但新电脑需要装 .NET 10 SDK（或桌面运行时）：
+【数据存在哪】
+收纳列表不在程序目录里，而在用户目录：%AppData%\QuickBox\
+     data.json     收纳列表与设置（每次保存自动留一份 data.json.bak 备份）
+     data\icons\   自动提取 / 导入的图标
+所以重新下载新版、把程序换文件夹、重启电脑，列表都不会丢。
+换电脑想带走列表：把 %AppData%\QuickBox 整个文件夹拷过去即可。
+旧版放在 exe 旁边的 data.json，首次启动会自动迁移过来。
+
+程序文件夹整个拷到别的电脑就能用（列表记得一起拷 %AppData%\QuickBox），新电脑需要装 .NET 10 SDK：
 https://dotnet.microsoft.com/download
 
 
@@ -77,8 +81,9 @@ Ctrl + F   跳到搜索框
 
 【设置】
 点右上角齿轮：
-· 开机自动启动：写入注册表 HKCU\...\Run，指向「Run\QuickBox.exe --autostart」，
-  登录后隐藏启动，按 Ctrl + M 唤出；
+· 开机自动启动：写入注册表 HKCU\...\Run，指向当前这份 QuickBox.exe --autostart，
+  登录后隐藏启动，按 Ctrl + M 唤出；每次启动会自动把注册表同步到正在运行的 exe，
+  所以换了目录或下载了新副本，开机启动的也是你最近用的那一份；
 · 失去焦点时自动隐藏：点到别的程序就自动收起，默认开启；
 · 退出程序：真正关闭（右上角 × 只是隐藏）。
 
@@ -95,4 +100,6 @@ Ctrl + F   跳到搜索框
 · 双击 Start.bat 提示 dotnet 不是命令：装 .NET 10 SDK；
 · 两个 bat 的提示是英文：为了让脚本在任何系统代码页下都能正常解析，
   故意只用了 ASCII 字符（内容本身不影响使用）；
-· 图标显示成白纸：该文件类型没有关联图标，右键换一个即可。
+· 图标显示成白纸：该文件类型没有关联图标，右键换一个即可；
+· 列表看起来"清空"了：先看是不是同时有两份程序（各自目录旁边没有 data.json 就是新版，
+  数据都在 %AppData%\QuickBox\data.json）；新版所有副本共用这份数据。

@@ -29,6 +29,7 @@ namespace QuickBox
                 return;
             }
 
+            AppPaths.MigrateLegacyData();
             AppPaths.EnsureDirs();
             DispatcherUnhandledException += (_, args) =>
             {
@@ -51,6 +52,7 @@ namespace QuickBox
             var data = Store.Load();
             _window = new MainWindow(data);
             MainWindow = _window;
+            AutoStart.SyncToCurrentExe();
             CreateTray();
 
             var autoStart = e.Args.Any(a => string.Equals(a, "--autostart", StringComparison.OrdinalIgnoreCase));
@@ -76,7 +78,7 @@ namespace QuickBox
         {
             try
             {
-                var iconPath = Path.Combine(AppPaths.Root, "app.ico");
+                var iconPath = Path.Combine(AppPaths.AppRoot, "app.ico");
                 var icon = File.Exists(iconPath)
                     ? new System.Drawing.Icon(iconPath)
                     : System.Drawing.SystemIcons.Application;
